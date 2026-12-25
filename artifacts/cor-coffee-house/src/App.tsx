@@ -155,8 +155,13 @@ function App() {
     const message = buildMessage();
     setCopyText(message);
     const url = `https://wa.me/962790444016?text=${encodeURIComponent(message)}`;
-    const opened = window.open(url, '_blank', 'noopener,noreferrer');
-    if (!opened) { setShowCopy(true); setToast(t.popupBlocked); }
+    const opened = window.open(url, '_blank');
+    if (!opened) {
+      setShowCopy(true);
+      setToast(t.popupBlocked);
+    } else {
+      opened.opener = null;
+    }
   };
 
   const copyMessage = async () => {
@@ -249,7 +254,7 @@ function App() {
                 <button className={`tab ${activeMenu === 'Bar' ? 'active' : ''}`} role="tab" aria-selected={activeMenu === 'Bar'} onClick={() => { setActiveMenu('Bar'); setCategory('All'); }} data-testid="menu-tab-bar">{t.menuBar}</button>
                 <button className={`tab ${activeMenu === 'Kitchen' ? 'active' : ''}`} role="tab" aria-selected={activeMenu === 'Kitchen'} onClick={() => { setActiveMenu('Kitchen'); setCategory('All'); }} data-testid="menu-tab-kitchen">{t.menuKitchen}</button>
               </div>
-              <label className="searchbox"><Search size={15} aria-hidden="true" /><input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t.search} aria-label={t.search} data-testid="menu-search" /></label>
+              <label className="searchbox"><Search size={15} aria-hidden="true" /><input type="search" value={search} maxLength={80} onChange={(e) => setSearch(e.target.value)} placeholder={t.search} aria-label={t.search} data-testid="menu-search" /></label>
             </div>
             <div className="category-row" role="group" aria-label={isAr ? 'تصفية حسب التصنيف' : 'Filter by category'}>
               <button className={`category-chip ${category === 'All' ? 'selected' : ''}`} onClick={() => setCategory('All')} type="button" data-testid="category-all">{isAr ? 'الكل' : 'Everything'}</button>
@@ -317,7 +322,7 @@ function App() {
                   <button type="button" aria-label={isAr ? 'زيادة الكمية' : 'Increase quantity'} onClick={() => setQuantity(line.lineId,1)} data-testid={`increase-${line.item.id}`}><Plus size={13} /></button>
                 </div><button type="button" className="remove-btn" onClick={() => removeLine(line.lineId)} data-testid={`remove-${line.item.id}`}><Trash2 size={13} />{t.remove}</button></div>
                 <label className="sr-only" htmlFor={`note-${line.lineId}`}>{t.notePlaceholder}</label>
-                <input className="item-note" id={`note-${line.lineId}`} placeholder={t.notePlaceholder} value={line.note} onChange={(e) => updateNote(line.lineId,e.target.value)} data-testid={`note-${line.item.id}`} />
+                <input className="item-note" id={`note-${line.lineId}`} maxLength={240} placeholder={t.notePlaceholder} value={line.note} onChange={(e) => updateNote(line.lineId,e.target.value)} data-testid={`note-${line.item.id}`} />
               </div>)}
           </div>
           <div className="checkout">
@@ -325,8 +330,8 @@ function App() {
             <div className="order-types" role="group" aria-label={t.orderType}>
               {(['dine','pickup','delivery'] as OrderType[]).map((type) => <button key={type} className={`order-type ${orderType === type ? 'active' : ''}`} type="button" aria-pressed={orderType === type} onClick={() => setOrderType(type)} data-testid={`order-type-${type}`}>{type === 'dine' ? t.dine : type === 'pickup' ? t.pickup : t.delivery}</button>)}
             </div>
-            {orderType === 'delivery' && <div className="field"><label htmlFor="order-address">{t.neighborhood} · {t.deliveryArea}</label><textarea id="order-address" placeholder={t.addressPlaceholder} value={address} onChange={(e) => setAddress(e.target.value)} data-testid="customer-address" /></div>}
-            <div className="field"><label htmlFor="customer-name">{t.yourName}</label><input id="customer-name" placeholder={t.namePlaceholder} value={customerName} onChange={(e) => setCustomerName(e.target.value)} data-testid="customer-name" /></div>
+            {orderType === 'delivery' && <div className="field"><label htmlFor="order-address">{t.neighborhood} · {t.deliveryArea}</label><textarea id="order-address" maxLength={240} placeholder={t.addressPlaceholder} value={address} onChange={(e) => setAddress(e.target.value)} data-testid="customer-address" /></div>}
+            <div className="field"><label htmlFor="customer-name">{t.yourName}</label><input id="customer-name" maxLength={80} placeholder={t.namePlaceholder} value={customerName} onChange={(e) => setCustomerName(e.target.value)} data-testid="customer-name" /></div>
             <div className="total-row"><span>{t.subtotal}</span><strong>{formatPrice(subtotal)}</strong></div>
             <button type="button" className="btn btn-dark" onClick={sendWhatsApp} disabled={!cart.length} data-testid="send-whatsapp"><ShoppingBag size={16} />{t.send}<ArrowUpRight size={15} /></button>
             {showCopy && <><button type="button" className="copy-fallback" onClick={copyMessage} data-testid="copy-order">{t.copy}</button><label className="sr-only" htmlFor="copy-order-message">{isAr ? 'رسالة الطلب' : 'Order message'}</label><textarea id="copy-order-message" className="item-note" value={copyText || buildMessage()} readOnly rows={5} data-testid="copy-order-message" /></>}
