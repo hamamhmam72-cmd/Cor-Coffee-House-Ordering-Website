@@ -9,7 +9,7 @@ type CartLine = { lineId: string; item: MenuItem; quantity: number; note: string
 const words = {
   en: {
     story:'Story', bar:'Bar Menu', kitchen:'Kitchen Menu', visit:'Visit Us', cart:'Your order', heroEyebrow:'Your neighborhood, your second home',
-    titleFirst:'A little', titleItalic:'pause', titleLast:'in your day.', desc:'Good coffee, something lovely from the kitchen, and a seat that feels like yours. Find your corner in Zarqa.',
+    titleFirst:'Your second', titleItalic:'home', titleLast:'in Zarqa.', desc:'From the first coffee of the morning to a late-night bite, there is always a place for you at Cor in Madent El-Sharq.',
     explore:'Explore the menu', whatsapp:'Order on WhatsApp', openDaily:'OPEN EVERY DAY', hours:'7:00 AM — 12:00 AM',
     winterEyebrow:'Seasonal at Cor · Winter', winterTitle:'A warmer kind of winter.', winterText:'Slow down with a familiar favorite, made for cool evenings and one more conversation.',
     winterButton:'Find your winter cup', menuEyebrow:'Made here, enjoyed here', menuTitle:'The menu', menuSub:'Coffee for the long talk. Plates for the table.',
@@ -28,7 +28,7 @@ const words = {
   },
   ar: {
     story:'قصتنا', bar:'قائمة البار', kitchen:'قائمة المطبخ', visit:'زورونا', cart:'طلبك', heroEyebrow:'حيّك، بيتك الثاني',
-    titleFirst:'استراحة', titleItalic:'صغيرة', titleLast:'في يومك.', desc:'قهوة طيبة، شيء لذيذ من المطبخ، ومقعد يشبهك. ناطرينك في زاويتك بالزرقاء.',
+    titleFirst:'مكانك', titleItalic:'الثاني', titleLast:'بعد بيتك.', desc:'من أول فنجان قهوة في الصباح إلى لقمة آخر الليل، مكانك دايماً محفوظ في كور بمدينة الشرق.',
     explore:'تصفّح القائمة', whatsapp:'اطلب عبر واتساب', openDaily:'مفتوحون يومياً', hours:'٧:٠٠ صباحاً — ١٢:٠٠ ليلاً',
     winterEyebrow:'موسم كور · الشتاء', winterTitle:'شتاء أدفأ بقليل.', winterText:'خذ وقتك مع نكهة مألوفة، لأمسيات باردة وحديث لا ينتهي.',
     winterButton:'اكتشف مشروب الشتاء', menuEyebrow:'نحضّره هنا، وتستمتع به هنا', menuTitle:'القائمة', menuSub:'قهوة لحديث طويل. وأطباق للمشاركة.',
@@ -224,15 +224,32 @@ function App() {
               <button className="btn btn-outline" type="button" onClick={() => setCartOpen(true)} data-testid="hero-whatsapp">{t.whatsapp}<ArrowUpRight size={15} /></button>
             </div>
           </div>
-          <div className="hero-visual" role="img" aria-label={isAr ? 'فنجان قهوة كور في أجواء دافئة' : 'A cup of Cor coffee in a warm cafe setting'}>
-            <div className="sun-disc" /><div className="cup-saucer" />
-            <div className="hero-stamp">YOUR<br />CORNER<br />IN ZARQA</div>
-            <div className="visual-caption"><strong>Stay a little.</strong><span>COFFEE · KITCHEN · COMPANY</span></div>
+          <div className="hero-visual">
+            <img className="hero-photo" src={`${import.meta.env.BASE_URL}images/cor-reference/storefront.jpg`} alt={isAr ? 'واجهة كور كوفي هاوس في مدينة الشرق، الزرقاء' : 'Cor Coffee House storefront in Madent El-Sharq, Zarqa'} />
+            <span className="hero-photo-shade" aria-hidden="true" />
+            <span className="hero-photo-mark" aria-hidden="true"><span className="brand-mark">cor</span><small>YOUR PLACE<br />IN ZARQA</small></span>
+            <div className="visual-caption"><strong>Cor Coffee House</strong><span>MADENT EL-SHARQ · ZARQA</span></div>
           </div>
         </section>
 
+        <section className="shell photo-journal" aria-label={isAr ? 'من كور كوفي هاوس' : 'A little of Cor Coffee House'}>
+          <div className="photo-journal-intro">
+            <div className="eyebrow">{isAr ? 'من طاولتنا' : 'From our table'}</div>
+            <h2>{isAr ? 'قهوة وأكل، ووقت على راحتك.' : 'Coffee, food, and time to stay.'}</h2>
+            <p>{isAr ? 'تفاصيل يومية من المكان الذي يجمعنا.' : 'Everyday moments from the place that brings us together.'}</p>
+          </div>
+          <figure className="journal-photo journal-food">
+            <img src={`${import.meta.env.BASE_URL}images/cor-reference/coffee-and-food.jpg`} alt={isAr ? 'قهوة وطبق من مطبخ كور' : 'Coffee and a plate from Cor’s kitchen'} loading="lazy" />
+            <figcaption><span>{isAr ? 'من البار والمطبخ' : 'FROM THE BAR & KITCHEN'}</span><strong>{isAr ? 'حضّرناها بمحبة.' : 'Made for the table.'}</strong></figcaption>
+          </figure>
+          <figure className="journal-photo journal-v60">
+            <img src={`${import.meta.env.BASE_URL}images/cor-reference/v60.jpg`} alt={isAr ? 'قهوة V60 من كور' : 'Cor’s V60 coffee'} loading="lazy" />
+            <figcaption><span>POUR OVER · COR</span><strong>V60</strong></figcaption>
+          </figure>
+        </section>
+
         <section className="shell season" aria-labelledby="winter-title">
-          <div className="season-art" role="img" aria-label={isAr ? 'نكهات دافئة لموسم الشتاء' : 'Warm seasonal coffee flavors'} />
+          <div className="season-art"><img src={`${import.meta.env.BASE_URL}images/cor-reference/winter-drink.jpg`} alt={isAr ? 'مشروب الشتاء من كور كوفي هاوس' : 'Cor Coffee House winter drink'} loading="lazy" /></div>
           <div className="season-content">
             <div className="eyebrow">{t.winterEyebrow}</div>
             <h2 id="winter-title">{t.winterTitle}</h2>
