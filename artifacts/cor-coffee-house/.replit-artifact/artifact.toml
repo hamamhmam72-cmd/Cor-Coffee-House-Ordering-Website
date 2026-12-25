@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Cor Coffee House"
+description = "A bilingual ordering website for Cor Coffee House in Zarqa, featuring its bar and kitchen menus, cart, and WhatsApp ordering."
+version = "1.0.0"
+id = "artifacts/cor-coffee-house"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21853
+
+[services.development]
+run = "pnpm --filter @workspace/cor-coffee-house run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cor-coffee-house", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cor-coffee-house/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21853"
+BASE_PATH = "/"
